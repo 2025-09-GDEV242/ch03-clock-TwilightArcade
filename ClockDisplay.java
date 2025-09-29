@@ -1,23 +1,21 @@
 
 /**
  * The ClockDisplay class implements a digital clock display for a
- * European-style 24 hour clock. The clock shows hours and minutes. The 
- * range of the clock is 00:00 (midnight) to 23:59 (one minute before 
- * midnight).
+ * 12 hour clock.  
  * 
  * The clock display receives "ticks" (via the timeTick method) every minute
  * and reacts by incrementing the display. This is done in the usual clock
  * fashion: the hour increments when the minutes roll over to zero.
  * 
- * @author Michael Kölling and David J. Barnes
+ * @author Michael Kölling and David J. Barnes and Trevor McQueen 9/29/2025 
  * @version 2016.02.29
- */
+ */ 
 public class ClockDisplay
 {
     private NumberDisplay hours;
     private NumberDisplay minutes;
     private String displayString;    // simulates the actual display
-    
+    private String ampm;
     /**
      * Constructor for ClockDisplay objects. This constructor 
      * creates a new clock set at 00:00.
@@ -70,10 +68,24 @@ public class ClockDisplay
      */
     public String getTime()
     {
-        return displayString;
-    }
-    
-    /**
+        String displayHour;
+        int currentHour = hours.getValue();
+        
+        if (currentHour == 0) {
+            displayHour = "12";
+            ampm="AM";
+        } else if (currentHour == 12) {
+            displayHour = "12";
+            ampm = "PM";
+        }  else if (currentHour > 12) {
+            displayHour = String.valueOf(currentHour - 12);
+        }  else {
+            displayHour = String.valueOf(currentHour);
+            ampm = "AM";
+        }
+         return displayHour + ":" + minutes.getDisplayValue() + " " + ampm;
+        } 
+        /**
      * Update the internal string that represents the display.
      */
     private void updateDisplay()
@@ -82,3 +94,13 @@ public class ClockDisplay
                         minutes.getDisplayValue();
     }
 }
+        
+        
+        
+    
+        
+        
+    
+    
+    
+    
