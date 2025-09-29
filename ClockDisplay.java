@@ -78,7 +78,22 @@ public class ClockDisplay
      */
     private void updateDisplay()
     {
-        displayString = hours.getDisplayValue() + ":" + 
-                        minutes.getDisplayValue();
-    }
-}
+        int hourValue = hours.getValue();
+        int minuteValue = minutes.getValue();
+        String time = "AM";
+        
+        if (hourValue == 0) {
+            hourValue = 12;
+        } else if (hourValue == 12) {
+            time = "PM";
+        } else if (hourValue > 12) {
+            hourValue -= 12;
+            time = "PM"; 
+        }
+         displayString = String.format("%02d:%02d %s", hourValue, minuteValue,time);
+          
+        }
+        }
+        
+    
+
